@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- **The active and hovered toolbar icons of `u-text-editor` are readable in the dark theme.** They used the colour the
+  theme makes for surfaces, which as text on the dark page reaches a contrast of 2.7 to 3.8; they now use the text
+  step of the same role (`--u-<role>-color-strong`, 4.8 or more). In the light theme they are slightly darker.
+
 ## [0.9.0] - 2026-11-18
 
 ### Added

@@ -193,12 +193,12 @@ export const styles = css`
   /* 강조는 역할 토큰 경유 — 소비자가 브랜드를 바꾸면 함께 따라온다. */
   .ql-toolbar button:hover .ql-stroke,
   .ql-toolbar button.ql-active .ql-stroke {
-    stroke: var(--u-primary-color, #1976D2);
+    stroke: var(--u-primary-color-strong, #1565C0);
   }
 
   .ql-toolbar button:hover .ql-fill,
   .ql-toolbar button.ql-active .ql-fill {
-    fill: var(--u-primary-color, #1976D2);
+    fill: var(--u-primary-color-strong, #1565C0);
   }
   /* 폼 컨트롤 기반은 읽기 전용 컨트롤의 포인터를 막는다 — 편집기는 읽기 전용에서도 스크롤하고 글을 골라 복사한다. */
   :host([readonly]) {
