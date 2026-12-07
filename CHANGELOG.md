@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- **`monaco-editor` 0.58 is accepted**: the peer range is now `>=0.56.0 <0.59.0` (was `<0.58.0`). Nothing changes for an
+  app that stays on 0.56 or 0.57.
+
 ### Fixed
 
 - **The active and hovered toolbar icons of `u-text-editor` are readable in the dark theme.** They used the colour the
