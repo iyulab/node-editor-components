@@ -6,12 +6,12 @@ import * as monaco from "monaco-editor";
 import "./UCodeEditor.worker.js";
 import monacoStyles from "virtual:monaco-structure-css";
 
-import { Theme } from "@iyulab/components/dist/utilities/Theme.js";
-import { UFormControlElement } from "@iyulab/components/dist/components/UFormControlElement.js";
-import { Locale } from "@iyulab/components/dist/utilities/Locale.js";
+import { Theme } from "@iyulab/components/utilities/theme";
+import { UFormControlElement } from "@iyulab/components/base";
+import { Locale } from "@iyulab/components/utilities/locale";
 import { styles } from './UCodeEditor.styles.js';
 import { editorLocale } from '../../locale.js';
-import { enumeratedValues } from "@iyulab/components/dist/utilities/enumerated.js";
+import { enumeratedValues } from "@iyulab/components/utilities/enumerated";
 
 /**
  * code editor component used by monaco-editor

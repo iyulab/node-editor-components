@@ -9,8 +9,8 @@ type QuillDelta = ReturnType<Quill["getContents"]>;
 type QuillDeltaInput = Parameters<Quill["setContents"]>[0];
 import quillStyles from "quill/dist/quill.snow.css?inline";
 
-import { UFormControlElement } from "@iyulab/components/dist/components/UFormControlElement.js";
-import { Locale } from "@iyulab/components/dist/utilities/Locale.js";
+import { UFormControlElement } from "@iyulab/components/base";
+import { Locale } from "@iyulab/components/utilities/locale";
 import { editorLocale } from "../../locale.js";
 import { styles } from './UTextEditor.styles.js';
 

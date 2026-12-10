@@ -1,4 +1,4 @@
-import { Locale } from '@iyulab/components/dist/utilities/Locale.js';
+import { Locale } from '@iyulab/components/utilities/locale';
 
 /**
  * Strings `@iyulab/editor-components` draws itself — registered in the shared `Locale` chain of

@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import '@iyulab/components/styles/tokens.css';
-import { Theme } from '@iyulab/components/dist/utilities/Theme.js';
+import { Theme } from '@iyulab/components/utilities/theme';
 import '../../src/components/text-editor/UTextEditor.js';
 
 /**

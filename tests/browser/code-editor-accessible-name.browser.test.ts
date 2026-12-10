@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { Locale } from '@iyulab/components/dist/utilities/Locale.js';
+import { Locale } from '@iyulab/components/utilities/locale';
 import '../../src/components/code-editor/UCodeEditor.js';
 import type { UCodeEditor } from '../../src/components/code-editor/UCodeEditor.js';
 import { axActive } from './ax.js';

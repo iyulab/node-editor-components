@@ -3,7 +3,7 @@ import { customElement } from "lit/decorators.js";
 
 import '../src';
 import "@iyulab/components";
-import { Theme } from "@iyulab/components/dist/utilities/Theme.js";
+import { Theme } from "@iyulab/components/utilities/theme";
 
 @customElement('preview-app')
 export class PreviewApp extends LitElement {

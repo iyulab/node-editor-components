@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import '@iyulab/components/dist/components/form/UForm.js';
+import '@iyulab/components/form';
 import '../../src/components/text-editor/UTextEditor.js';
 import '../../src/components/code-editor/UCodeEditor.js';
 
