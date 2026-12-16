@@ -1,7 +1,7 @@
 {
   "name": "@iyulab/editor-components",
   "description": "Rich-text editor web components",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "keywords": [
     "iyulab",
     "web-components",
