@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- **`u-text-editor` keeps its `height` under a strict content security policy.** The height was written as a `style`
+  attribute, which `style-src 'self'` refuses; it is set as a property now.
+
 ## [0.10.0] - 2026-12-16
 
 ### Changed — breaking

@@ -283,7 +283,7 @@ export class UTextEditor extends UFormControlElement<string> {
         <div class="flex"></div>
         <slot name="header-actions"></slot>
       </div>
-      <div class="editor" style="height: ${this.height}px;">
+      <div class="editor" .style=${`height: ${this.height}px;`}>
         <div class="quill-container" ${ref(this.container)}></div>
       </div>
       <div id="footer" class="footer" part="footer" ?hidden=${!message}>${message}</div>
