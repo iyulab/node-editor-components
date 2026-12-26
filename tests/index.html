@@ -3,15 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Editor-Component-Test</title>
+    <title>Editor components</title>
     <style>
-      html, body {
-        margin: 0;
-      }
+      html, body { margin: 0; height: 100%; }
+      body { box-sizing: border-box; padding: 16px; background: var(--u-bg-color); }
+      u-markdown-editor { height: 100%; }
+      @media (max-width: 760px) { body { padding: 0; } }
     </style>
     <script type="module" src="preview.ts"></script>
   </head>
-  <body>
-    <preview-app></preview-app>
-  </body>
+  <body id="host"></body>
 </html>

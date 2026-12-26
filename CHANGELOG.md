@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+### Added
+
+- **`u-markdown-editor` edits a Markdown text that looks like a note.** Headings, lists, tasks, tables, callouts, code,
+  formulas, images and `[[links]]` are drawn as what they mean, and the block with the cursor shows its source. The value is
+  the text itself: what nobody touched stays letter for letter, line breaks included. It has a `/` menu for blocks, offers
+  notes after `[[`, a formatting row over a selection, and moves blocks with a handle or Alt+↑/↓. Storing stays with the
+  page, which sets `savedValue`; `merge()` brings in what someone else changed without moving the cursor or entering the
+  undo history, and asks about lines both sides changed. It works under a content security policy without inline styles.
+- **`@iyulab/editor-components/markdown` is the same editing without the element**, as CodeMirror 6 extensions:
+  `markdownEditing()` for all of it, and its parts. It does not load Lit.
+- **`@iyulab/editor-components/markdown/katex` draws formulas** with [KaTeX](https://katex.org) (an optional peer,
+  `>=0.17.0 <0.20.0`) as MathML, so no style sheet or fonts are needed.
+- CodeMirror 6 (`@codemirror/*`, `@lezer/*`, MIT) are new dependencies. An app that imports only the other editors by their
+  own modules does not load them.
+
 ### Fixed
 
 - **`u-text-editor` keeps its `height` under a strict content security policy.** The height was written as a `style`

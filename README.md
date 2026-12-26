@@ -12,13 +12,13 @@ npm install @iyulab/editor-components
 import '@iyulab/editor-components';
 
 // 또는 개별 컴포넌트만 import
-import { UCodeEditor, UTextEditor } from '@iyulab/editor-components';
+import { UCodeEditor, UMarkdownEditor, UTextEditor } from '@iyulab/editor-components';
 ```
 
 React 래퍼는 `/react` 서브패스로 제공됩니다:
 
 ```tsx
-import { UCodeEditor, UTextEditor } from '@iyulab/editor-components/react';
+import { UCodeEditor, UMarkdownEditor, UTextEditor } from '@iyulab/editor-components/react';
 ```
 
 ## Quick Start
@@ -85,6 +85,43 @@ Monaco Editor 기반 코드 에디터 컴포넌트입니다.
 ⚠**부모에 자기 높이가 없으면 `height: 100%` 가 무효가 되어 편집 영역이 몇 px 로 붕괴합니다** — 오류도 콘솔 경고도 없이 머리글과 빈 띠만 남습니다. 부모에 높이를 주거나 요소에 직접 주세요. `headless` 면 머리글이 없어 편집 영역이 호스트 상자 전체입니다.
 
 `u-text-editor` 도 같은 계약입니다(0.5.0 부터) — 호스트 상자가 높이를 정하고, 그쪽의 `height` 프로퍼티는 호스트에 높이가 없을 때의 기본값입니다. 한쪽의 레이아웃을 다른 쪽에 그대로 옮길 수 있습니다.
+
+### `u-markdown-editor` (UMarkdownEditor)
+
+Markdown 글을 노트처럼 고치는 편집기입니다(CodeMirror 6). 제목 · 목록 · 할 일 · 표 · 콜아웃 · 코드 · 수식 · `[[노트 링크]]` 를 꾸며 보이고, 커서가 든 블록만 원문으로 펼칩니다. **값은 글 자체**라서 손대지 않은 줄은 줄바꿈까지 글자 그대로 남습니다.
+
+```ts
+import '@iyulab/editor-components/dist/components/markdown-editor/UMarkdownEditor.js';
+import { katexMath } from '@iyulab/editor-components/markdown/katex'; // 수식을 그릴 때만 — npm install katex
+
+const editor = document.createElement('u-markdown-editor');
+editor.label = 'minutes.md';
+editor.value = await load();
+editor.renderMath = katexMath;
+editor.linkCandidates = (typed) => notes.filter((n) => n.name.includes(typed)); // [[ 뒤의 후보
+editor.resolveLink = (name) => notes.find((n) => n.name === name)?.path;        // 없으면 점선으로
+editor.addEventListener('change', async (e) => {
+  const text = e.detail.value;
+  editor.saveFailed = !(await store(text));
+  if (!editor.saveFailed) editor.savedValue = text;
+});
+// 다른 사람이나 프로그램이 저장된 글을 고쳤을 때
+const { value } = await editor.merge(theirText, { by: 'Agent' });
+if (value !== theirText) await store(value); // 아직 저장하지 않은 내 글이 섞여 있다
+```
+
+저장은 페이지가 합니다. `merge()` 는 상대가 고친 줄만 제자리에서 바꾸고(커서 · 되돌리기 기록은 그대로), 양쪽이 함께 고친 줄은 쓰던 글을 남긴 채 고르게 합니다. 다른 서버의 그림은 `resolveUrl` 이 주소를 허락할 때만 불러옵니다 — 글이 열렸다는 사실을 그 서버에 알리지 않기 위해서입니다. 전체 속성 · 이벤트는 [`references/components/markdown-editor.md`](./skills/iyulab-editor-components/references/components/markdown-editor.md)에 있습니다.
+
+**요소 없이** 같은 편집을 CodeMirror 확장으로 쓸 수 있습니다(Lit 을 싣지 않습니다):
+
+```ts
+import { EditorState } from '@codemirror/state';
+import { EditorView } from '@codemirror/view';
+import { markdownEditing, textOf } from '@iyulab/editor-components/markdown';
+
+const view = new EditorView({ parent, state: EditorState.create({ doc: text, extensions: markdownEditing(text, { resolveLink }) }) });
+const now = textOf(view.state); // 줄바꿈(CRLF/LF)까지 원래대로
+```
 
 ### `u-text-editor` (UTextEditor)
 

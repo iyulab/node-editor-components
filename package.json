@@ -1,6 +1,6 @@
 {
   "name": "@iyulab/editor-components",
-  "description": "Rich-text editor web components",
+  "description": "Code, rich-text and Markdown editor web components",
   "version": "0.10.0",
   "keywords": [
     "iyulab",
@@ -43,6 +43,14 @@
       "types": "./src/index.d.ts",
       "import": "./src/index.js"
     },
+    "./markdown": {
+      "types": "./src/markdown/index.d.ts",
+      "import": "./src/markdown/index.js"
+    },
+    "./markdown/katex": {
+      "types": "./src/markdown/katex.d.ts",
+      "import": "./src/markdown/katex.js"
+    },
     "./dist/*": {
       "types": "./src/*.d.ts",
       "import": "./src/*"
@@ -63,17 +71,31 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/language-data": "^6.5.2",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@lezer/common": "^1.5.7",
+    "@lezer/highlight": "^1.2.5",
+    "@lezer/markdown": "^1.8.3",
     "lit": "^3.3.3",
     "quill": "^2.0.3"
   },
   "peerDependencies": {
     "@iyulab/components": "^4.0.0",
     "@lit/react": "^1.0.8",
+    "katex": ">=0.17.0 <0.20.0",
     "monaco-editor": ">=0.56.0 <0.59.0",
     "react": "^18.0.0 || ^19.0.0"
   },
   "peerDependenciesMeta": {
     "@lit/react": {
+      "optional": true
+    },
+    "katex": {
       "optional": true
     },
     "react": {
@@ -88,6 +110,7 @@
     "@vitest/browser-playwright": "^5.1.2",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
+    "katex": "^0.19.1",
     "monaco-editor": "^0.58.0",
     "typescript": "^6.0.2",
     "typescript-eslint": "^8.75.0",

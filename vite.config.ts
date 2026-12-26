@@ -22,6 +22,8 @@ export default defineConfig({
     lib: {
       entry: [
         resolve(__dirname, 'src/index.ts'),
+        resolve(__dirname, 'src/markdown/index.ts'),
+        resolve(__dirname, 'src/markdown/katex.ts'),
       ],
       formats: ['es'],
       fileName: (format, entry) => {
@@ -34,6 +36,9 @@ export default defineConfig({
         /^lit.*/,
         /^monaco-editor.*/,
         /^quill.*/,
+        /^@codemirror\//,
+        /^@lezer\//,
+        /^katex/,
       ],
       output: {
         preserveModules: true,

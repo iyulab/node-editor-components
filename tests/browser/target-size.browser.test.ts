@@ -1,4 +1,6 @@
 import { describe, it, expect, beforeEach, beforeAll } from 'vitest';
+import { page } from 'vitest/browser';
+import type { UMarkdownEditor } from '../../src/index.js';
 
 /**
  * **WCAG 2.2 SC 2.5.8 Target Size (Minimum) — 24×24 CSS px** 게이트.
@@ -337,6 +339,8 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 //   `height` 가 정한다). 종전 픽스처는 CSS 높이를 줘, 편집기 아래쪽이 상자 밖에 있었다(hit-test 가 찾았다).
 const EDITOR = '<u-text-editor style="width:480px" height="200"></u-text-editor>';
 
+const MARKDOWN = '<u-markdown-editor style="width:480px" value="---\ntitle: t\n---\n- [ ] one\n- [x] two\n  - [ ] three\n\nend"></u-markdown-editor>';
+
 /** 툴바의 한 선택기를 사용자 경로(라벨 `mousedown`)로 열고, `.ql-expanded` 가 붙을 때까지 기다린다 — 안 열리면 던진다. */
 async function openPicker(host: Element, pickerSel: string): Promise<void> {
   const label = host.shadowRoot!.querySelector(`.ql-toolbar ${pickerSel} .ql-picker-label`) as HTMLElement | null;
@@ -349,6 +353,40 @@ async function openPicker(host: Element, pickerSel: string): Promise<void> {
 
 /** 실제로 재는 것 — 대표 픽스처와 그 안의 타깃. 상태가 여럿이면 배열. */
 const FIXTURES: Record<string, Fixture | Fixture[]> = {
+  'u-markdown-editor': [
+    {
+      // 도구 줄 · 할 일 체크 상자(누르는 자리는 상자를 감싼 라벨) · 앞머리 알약. 글 속 링크는 문장 안의 타깃이라 재지 않는다.
+      state: '도구 줄 · 본문',
+      html: MARKDOWN,
+      settle: 200,
+      targets: () => inShadow(document.querySelector('u-markdown-editor')!, '.bar button:not(.wide), .cm-lp-task, .cm-lp-frontmatter'),
+    },
+    {
+      state: '알림 띠 · 겹친 고침',
+      html: MARKDOWN,
+      settle: 200,
+      prepare: async (host) => {
+        const editor = host as UMarkdownEditor, view = editor.editorView!;
+        view.dispatch({ changes: { from: view.state.doc.length, insert: '!' } });
+        await editor.merge('---\ntitle: t\n---\n- [ ] ONE\n- [x] two\n  - [ ] three\n\nEND', { by: 'B' });
+        await editor.updateComplete;
+      },
+      targets: () => inShadow(document.querySelector('u-markdown-editor')!, '.notice button, .cm-lp-panel button'),
+    },
+    {
+      state: '서식 줄',
+      html: MARKDOWN,
+      settle: 200,
+      prepare: async (host) => {
+        await page.viewport(900, 800); // 좁은 창에서는 줄이 창 맨 아래에 붙는다 — 시험 창의 가장자리에서는 hit-test 가 흔들린다
+        const view = (host as UMarkdownEditor).editorView!, at = view.state.doc.length;
+        view.focus();
+        view.dispatch({ selection: { anchor: at - 3, head: at } });
+        await sleep(150);
+      },
+      targets: () => inShadow(document.querySelector('u-markdown-editor')!, '.cm-lp-format button'),
+    },
+  ],
   'u-text-editor': [
     {
       state: '툴바',
@@ -461,8 +499,9 @@ beforeAll(async () => {
 }, BARREL_LOAD_TIMEOUT);
 
 describe('WCAG 2.2 SC 2.5.8 — 타깃 크기(최소) 게이트', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     document.body.innerHTML = '';
+    await page.viewport(414, 896);
   });
 
   describe('규칙 자체 — 간격 예외 모델링', () => {
@@ -617,7 +656,7 @@ describe('WCAG 2.2 SC 2.5.8 — 타깃 크기(최소) 게이트', () => {
       expect(
         `판정 ${Object.keys(FIXTURES).length}(${states}상태) · 미판정 ${unjudged.length}(${unjudged.join(' ')})` +
         ` · 대상아님 ${NOT_A_TARGET.size} · 인라인예외 ${INLINE_PROSE.size}`,
-      ).toBe('판정 1(4상태) · 미판정 0() · 대상아님 1 · 인라인예외 0');
+      ).toBe('판정 2(7상태) · 미판정 0() · 대상아님 1 · 인라인예외 0');
     });
 
     it('규칙 표에 «등록되지 않은» 이름이 남아 있지 않다 (표가 낡지 않게)', () => {
