@@ -366,6 +366,7 @@ const FIXTURES: Record<string, Fixture | Fixture[]> = {
       html: MARKDOWN,
       settle: 200,
       prepare: async (host) => {
+        await page.viewport(900, 800); // 요소(480px)가 시험 창보다 넓다 — 글꼴 폭에 따라 단추의 중심이 창 끝 1px 안에 떨어지면 hit-test 가 null 이다
         const editor = host as UMarkdownEditor, view = editor.editorView!;
         view.dispatch({ changes: { from: view.state.doc.length, insert: '!' } });
         await editor.merge('---\ntitle: t\n---\n- [ ] ONE\n- [x] two\n  - [ ] three\n\nEND', { by: 'B' });
