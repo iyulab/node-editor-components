@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Documentation
+
+- The agent skill says to load the token sheet (`@iyulab/components/styles/tokens.css`) or to call `Theme.init()`.
+
 ## [0.11.0] - 2026-12-30
 
 ### Added
