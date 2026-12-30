@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **`focus()` works on an element that was just added**, as it does on a native one (`u-text-editor`, `u-markdown-editor`). It waited for nothing and did nothing,
+  without an error, until the first render had made the control inside. Needs `@iyulab/components` of the same release.
+
 ### Documentation
 
 - The agent skill says to load the token sheet (`@iyulab/components/styles/tokens.css`) or to call `Theme.init()`.

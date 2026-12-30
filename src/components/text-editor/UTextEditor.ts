@@ -345,9 +345,10 @@ export class UTextEditor extends UFormControlElement<string> {
    * Focus the editor
    */
   override focus(): void {
-    if (this.quill) {
-      this.quill.focus();
-    }
+    super.focus(); // 대기 중인 렌더(방금 붙었으면 첫 렌더)를 끝낸다.
+    if (this.quill) this.quill.focus();
+    // Quill 은 첫 렌더가 끝난 다음 마이크로태스크에 만들어진다.
+    else void this.updateComplete.then(() => this.quill?.focus());
   }
 }
 

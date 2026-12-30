@@ -350,6 +350,7 @@ export class UMarkdownEditor extends UFormControlElement<string> {
 
   /** Puts the cursor into the text. */
   override focus(): void {
+    super.focus(); // 대기 중인 렌더(방금 붙었으면 첫 렌더)를 끝낸다 — 편집기가 그때 생긴다.
     this.editor?.focus();
   }
 
